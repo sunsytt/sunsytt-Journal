@@ -1,36 +1,34 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 
-// Es una secuencia cronológica real, por eso sí tiene sentido usar
-// marcadores de orden aquí (a diferencia de una sección de features).
+// Pixel-art decorativo: '#' cuerpo, 'e' ojos, 'n' nariz, '.' vacío.
+const cat = [
+  '#..........#',
+  '##........##',
+  '############',
+  '############',
+  '##ee####ee##',
+  '##ee####ee##',
+  '############',
+  '#####nn#####',
+  '.##########.',
+  '..########..',
+];
+const fills: Record<string, string> = { '#': '#6B46C1', e: '#2B2342', n: '#CDBCF5' };
+
+const skills = [
+  { title: 'Frontend', items: ['React', 'Vite', 'Tailwind CSS', 'Astro', 'Axios', 'React Router', 'SEO técnico'] },
+  { title: 'Android', items: ['Kotlin', 'Android SDK', 'Jetpack Compose', 'StateFlow', 'Retrofit', 'MVVM'] },
+  { title: 'Base y flujo', items: ['Java', 'Javalin', 'MySQL', 'UML', 'Git y GitHub'] },
+];
+
+// Secuencia cronológica real: los marcadores de año tienen sentido aquí.
 const timeline = [
-  {
-    date: '2025',
-    title: 'Estructura de Datos',
-    description: 'Prácticas con arreglos en Java partiendo de diagramas de clases UML.',
-  },
-  {
-    date: '2025–2026',
-    title: 'Funlish',
-    description:
-      'Desarrollo del frontend de estudiante en equipo de cuatro: motor de juego, timers, progreso y panel de perfil.',
-  },
-  {
-    date: '2026',
-    title: 'Android desde cero',
-    description: 'Aprendiendo Kotlin y Retrofit construyendo una app buscadora de novelas por mi cuenta.',
-  },
-  {
-    date: '2026',
-    title: 'App de lista de tareas',
-    description:
-      'App Android para la materia de móviles hecha con Jetpack Compose y StateFlow, con arquitectura MVVM (UI y ViewModel). Organiza las tareas por categorías (Estudios, Trabajo, Personal y Hogar) en tarjetas con color según la prioridad y un botón flotante para agregar notas.',
-  },
-  {
-    date: '2026',
-    title: 'Frontend Diary',
-    description: 'Este sitio: Astro, Tailwind y SEO técnico, documentando lo que voy aprendiendo.',
-  },
+  { badge: '2025–26', title: 'Funlish', context: 'Equipo multidisciplinario', description: 'Plataforma educativa para reforzar el inglés con juegos y materiales para docentes. Participé como desarrolladora frontend en interfaces, componentes y dinámicas de juego.' },
+  { badge: '2026', title: 'Notey', context: 'Android', description: 'App para organizar tareas, actividades y sesiones de trabajo, con Jetpack Compose, ViewModel y StateFlow, y persistencia local con DataStore.' },
+  { badge: '2026', title: 'Aplicación móvil de exploración', context: 'Propuesta Android', description: 'Diseño funcional de una app para registrar lugares visitados, con GPS, recorridos, sensores, fotografías y notificaciones, bajo arquitectura MVVM.' },
+  { badge: '2026', title: 'Sunsytt Journal', context: 'Proyecto personal', description: 'Mi blog, donde documento lo que aprendo y practico estructura de contenidos, diseño responsive y SEO.' },
+  { badge: '2026', title: 'NASA Space Apps Challenge', context: 'Trabajo en equipo', description: 'Ideación de una propuesta sobre misiones lunares CLPS: un catálogo de sitios de aterrizaje para consultar y comparar ubicaciones.' },
 ];
 
 const learningNow = ['Kotlin', 'Android SDK', 'Retrofit', 'Jetpack Compose', 'StateFlow'];
@@ -39,39 +37,79 @@ const learningNow = ['Kotlin', 'Android SDK', 'Retrofit', 'Jetpack Compose', 'St
 <BaseLayout
   title="Sobre mí"
   description="Katia, estudiante de la UPChiapas especializada en desarrollo Frontend, autora de Frontend Diary."
+  bannerTitle="Sobre mí"
+  bannerImage="/images/banners/sobre-mi.jpg"
+  bannerText="Quién escribe este blog y qué ha ido aprendiendo en el camino."
+  bannerPattern="p-dots"
+  bannerImage="/images/banners/sobre-mi.jpg"
 >
-  <h1 class="text-3xl font-bold">Sobre mí</h1>
+  <section class="grid items-center gap-10 py-14 md:grid-cols-[1.1fr_0.9fr]">
+    <div class="space-y-4 text-text-secondary" data-reveal>
+      <h2 class="text-3xl text-ink">Hola, soy Katia</h2>
+      <p>Soy estudiante de la Universidad Politécnica de Chiapas y me especializo en desarrollo Frontend.</p>
+      <p>
+        Frontend Diary es donde documento lo que aprendo en el camino, desde el trabajo diario en Funlish
+        hasta experimentos por mi cuenta, como aprender desarrollo Android desde cero.
+      </p>
+      <p>Me interesa crear interfaces claras, accesibles y bien pensadas.</p>
+    </div>
 
-  <div class="mt-6 max-w-prose text-text-secondary">
-    <p>
-      Soy Katia, estudiante de la Universidad Politécnica de Chiapas. Me especializo en desarrollo
-      Frontend.
-    </p>
-    <p class="mt-4">
-      Frontend Diary es donde documento lo que aprendo en el camino — desde el trabajo diario en
-      Funlish hasta experimentos por mi cuenta, como aprender desarrollo Android desde cero.
-    </p>
-  </div>
+    <div class="relative mx-auto w-full max-w-xs" aria-hidden="true" data-reveal>
+      <svg viewBox="0 0 12 10" shape-rendering="crispEdges" class="cat w-full drop-shadow-[6px_6px_0_#A88AED]">
+        {cat.flatMap((row, y) => [...row].map((c, x) => c !== '.' && <rect x={x} y={y} width="1.02" height="1.02" fill={fills[c]} />))}
+      </svg>
+      <span class="absolute -right-2 top-0 h-6 w-6 rounded-full border-4 border-sky"></span>
+      <span class="spark absolute -left-3 top-6 text-3xl text-sage">✦</span>
+      <span class="spark absolute -bottom-2 right-4 text-4xl text-rose" style="animation-delay: 1s">✦</span>
+      <span class="absolute bottom-6 left-0 h-3 w-3 rounded-full bg-sky"></span>
+    </div>
+  </section>
 
-  <section class="mt-12">
-    <h2 class="text-xl font-semibold">Línea de tiempo</h2>
-    <ol class="mt-6 space-y-6 border-l border-border pl-6">
+  <section class="border-t border-border py-12">
+    <h2 class="text-2xl md:text-3xl">Habilidades y tecnologías</h2>
+    <div class="mt-6 grid gap-5 md:grid-cols-3">
       {
-        timeline.map((item) => (
-          <li>
-            <p class="text-xs text-text-secondary">{item.date}</p>
-            <p class="mt-1 font-medium text-text-primary">{item.title}</p>
-            <p class="mt-1 text-sm text-text-secondary">{item.description}</p>
+        skills.map((group) => (
+          <div class="rounded-2xl border border-border bg-surface p-5" data-reveal>
+            <h3 class="text-lg">{group.title}</h3>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              {group.items.map((item) => (
+                <li class="rounded-full border border-rose px-3 py-0.5 text-xs font-medium text-ink transition-colors hover:bg-rose hover:text-cream">{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+    <p class="mt-6 text-sm text-text-secondary">
+      <span class="font-semibold text-ink">Aprendiendo ahora:</span> {learningNow.join(' · ')}
+    </p>
+  </section>
+
+  <section class="border-t border-border py-12">
+    <h2 class="text-2xl md:text-3xl">Experiencia</h2>
+    <ol class="mt-8 space-y-6">
+      {
+        timeline.map((item, i) => (
+          <li class="relative flex gap-5" data-reveal>
+            {i < timeline.length - 1 && <span class="absolute left-8 top-16 h-[calc(100%-2rem)] w-0.5 bg-blush" aria-hidden="true" />}
+            <span class="z-10 grid h-16 w-16 shrink-0 place-items-center rounded-full bg-azure text-xs font-semibold text-ink">{item.badge}</span>
+            <div class="flex-1 rounded-2xl border border-border bg-surface p-5">
+              <h3 class="text-lg">{item.title}</h3>
+              <p class="mt-0.5 text-sm font-medium text-accent">{item.context}</p>
+              <p class="mt-2 text-sm text-text-secondary">{item.description}</p>
+            </div>
           </li>
         ))
       }
     </ol>
   </section>
-
-  <section class="mt-12 border-t border-border pt-10">
-    <h2 class="text-xl font-semibold">Aprendiendo ahora</h2>
-    <ul class="mt-4 flex flex-wrap gap-2 text-sm">
-      {learningNow.map((tech) => <li class="rounded border border-border px-3 py-1 text-text-secondary">{tech}</li>)}
-    </ul>
-  </section>
 </BaseLayout>
+
+<style>
+  .cat { animation: float 4s ease-in-out infinite; }
+  .spark { animation: twinkle 2.4s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-8px); } }
+  @keyframes twinkle { 50% { transform: scale(1.35) rotate(15deg); opacity: 0.7; } }
+  @media (prefers-reduced-motion: reduce) { .cat, .spark { animation: none; } }
+</style>

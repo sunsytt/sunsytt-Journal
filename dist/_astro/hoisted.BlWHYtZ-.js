@@ -1,0 +1,1 @@
+const s=document.querySelectorAll("[data-reveal]"),o=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!o&&"IntersectionObserver"in window){const t=new IntersectionObserver(e=>e.forEach(r=>{r.isIntersecting&&(r.target.classList.remove("reveal-off"),t.unobserve(r.target))}),{threshold:.15});s.forEach(e=>{e.classList.add("reveal-off"),t.observe(e)})}

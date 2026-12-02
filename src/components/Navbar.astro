@@ -1,9 +1,6 @@
 ---
 // Navbar.astro
-// Menú móvil implementado con <details>/<summary> en vez de JS + estado:
-// funciona sin hidratar nada, es accesible por teclado de forma nativa
-// y no añade JavaScript al bundle solo para abrir/cerrar un menú.
-
+// Menú móvil con <details>/<summary>: sin JS y accesible por teclado.
 const links = [
   { href: '/', label: 'Inicio' },
   { href: '/blog', label: 'Blog' },
@@ -15,25 +12,21 @@ const links = [
 const currentPath = Astro.url.pathname;
 ---
 
-<header class="border-b border-border">
-  <nav class="container-page flex items-center justify-between py-5" aria-label="Principal">
-    <a href="/" class="font-heading text-lg font-semibold no-underline text-text-primary hover:text-accent">
-      front<span class="text-accent">/</span>diary
+<header class="border-b-2 border-azure bg-background">
+  <nav class="container-page flex items-center justify-between py-4" aria-label="Principal">
+    <a href="/" class="font-heading text-xl font-semibold text-ink no-underline">
+      sunsytt<span class="text-rose">☀</span>Journal
     </a>
 
-    <!-- Navegación de escritorio -->
-    <ul class="hidden md:flex items-center gap-8 text-sm">
+    <ul class="hidden items-center gap-8 text-xs font-semibold uppercase tracking-widest md:flex">
       {
         links.map((link) => {
-          const isActive = currentPath === link.href;
+          const isActive = link.href === '/' ? currentPath === '/' : currentPath.startsWith(link.href);
           return (
             <li>
               <a
                 href={link.href}
-                class:list={[
-                  'no-underline transition-colors',
-                  isActive ? 'text-text-primary font-medium' : 'text-text-secondary hover:text-text-primary',
-                ]}
+                class:list={['no-underline', isActive ? 'text-ink underline underline-offset-8 decoration-rose decoration-2' : 'text-text-secondary hover:text-ink']}
                 aria-current={isActive ? 'page' : undefined}
               >
                 {link.label}
@@ -44,26 +37,15 @@ const currentPath = Astro.url.pathname;
       }
     </ul>
 
-    <!-- Menú móvil -->
-    <details class="md:hidden relative">
-      <summary
-        class="list-none cursor-pointer select-none rounded-md border border-border px-3 py-1.5 text-sm text-text-secondary"
-        aria-label="Abrir menú de navegación"
-      >
+    <details class="relative md:hidden">
+      <summary class="cursor-pointer select-none list-none rounded-full border border-azure px-4 py-1.5 text-sm text-ink" aria-label="Abrir menú de navegación">
         Menú
       </summary>
-      <ul
-        class="absolute right-0 top-full mt-2 flex w-44 flex-col gap-1 rounded-md border border-border bg-surface p-2 text-sm shadow-md"
-      >
+      <ul class="absolute right-0 top-full z-10 mt-2 flex w-44 flex-col gap-1 rounded-2xl border border-azure bg-surface p-2 text-sm">
         {
           links.map((link) => (
             <li>
-              <a
-                href={link.href}
-                class="block rounded px-3 py-2 no-underline text-text-secondary hover:bg-background hover:text-text-primary"
-              >
-                {link.label}
-              </a>
+              <a href={link.href} class="block rounded-lg px-3 py-2 text-text-secondary no-underline hover:bg-blush/50 hover:text-ink">{link.label}</a>
             </li>
           ))
         }

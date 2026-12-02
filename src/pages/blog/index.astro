@@ -11,13 +11,13 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 <BaseLayout
   title="Blog"
   description="Artículos sobre Frontend, SEO técnico y las tecnologías que voy aprendiendo, escritos por Siyu."
+  bannerTitle="Blog"
+  bannerImage="/images/banners/blog.jpg"
+  bannerText="Notas y aprendizajes sobre lo que voy construyendo."
 >
-  <h1 class="text-3xl font-bold">Blog</h1>
-  <p class="mt-2 text-text-secondary">Notas y aprendizajes sobre lo que voy construyendo.</p>
-
   {
     posts.length > 0 ? (
-      <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {posts.map((post) => <ArticleCard post={post} />)}
       </div>
     ) : (

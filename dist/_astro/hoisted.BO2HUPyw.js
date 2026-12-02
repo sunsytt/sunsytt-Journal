@@ -1,0 +1,1 @@
+import"./hoisted.BlWHYtZ-.js";document.querySelectorAll("[data-flip]").forEach(e=>{const t=e.querySelector(".front"),r=e.querySelector(".close"),c=l=>{e.classList.toggle("is-flipped",l),t?.setAttribute("aria-expanded",String(l)),(l?r:t)?.focus({preventScroll:!0})};t?.addEventListener("click",()=>c(!0)),r?.addEventListener("click",()=>c(!1))});

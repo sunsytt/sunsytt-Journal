@@ -1,0 +1,1 @@
+import"./hoisted.BlWHYtZ-.js";const t=document.getElementById("corner");document.querySelectorAll("[data-dir]").forEach(e=>{e.addEventListener("click",()=>t?.scrollBy({left:Number(e.dataset.dir)*340,behavior:"smooth"}))});

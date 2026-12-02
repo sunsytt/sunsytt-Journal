@@ -7,31 +7,41 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Tema claro: fondo casi blanco, texto oscuro, texto secundario
-        // gris pizarra y acento verde pistache.
-        background: '#FFFFFF',
-        surface: '#F8FAFC',
-        border: '#E2E8F0',
-        text: {
-          primary: '#0F172A',
-          secondary: '#64748B',
-        },
-        accent: {
-          DEFAULT: '#C9D58B',
-          hover: '#A9B968',
-        },
+        // Paleta: #F4F0DD, #A88AED, #A6C261 + tonos derivados
+        cream: '#F4F0DD',
+        butter: '#E3EBC8',
+        blush: '#CDBCF5',
+        sage: '#A6C261',
+        sky: '#A88AED',
+        teal: '#C8DA9B',
+        rose: '#6B46C1', // acento
+        azure: '#A88AED', // superficies fuertes: portada, footer, bordes
+        ink: '#2B2342', // texto
+        night: '#2B2342',
+        // Alias que usan las demás páginas
+        background: '#F4F0DD',
+        surface: '#E9E1FB', // cards
+        border: '#D5C9F2',
+        text: { primary: '#2B2342', secondary: '#52476B' },
+        accent: { DEFAULT: '#6B46C1', hover: '#4F32A0' },
       },
       fontFamily: {
-        heading: ['Poppins', 'sans-serif'],
-        body: ['Inter', 'sans-serif'],
+        heading: ['Fraunces', 'Georgia', 'serif'],
+        body: ['Figtree', 'system-ui', 'sans-serif'],
       },
-      maxWidth: {
-        prose: '70ch',
-      },
+      maxWidth: { prose: '70ch' },
       typography: {
         DEFAULT: {
           css: {
             maxWidth: '70ch',
+            '--tw-prose-body': '#2B2342',
+            '--tw-prose-headings': '#2B2342',
+            '--tw-prose-links': '#6B46C1',
+            '--tw-prose-bold': '#2B2342',
+            '--tw-prose-quotes': '#2B2342',
+            '--tw-prose-quote-borders': '#CDBCF5',
+            '--tw-prose-hr': '#D5C9F2',
+            '--tw-prose-code': '#2B2342',
           },
         },
       },

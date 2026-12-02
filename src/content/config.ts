@@ -5,7 +5,7 @@ import { defineCollection, z } from 'astro:content';
 // claro en vez de romperse en producción.
 const blogCollection = defineCollection({
   type: 'content',
-  schema: ({ image }) =>
+  schema: () =>
     z.object({
       title: z.string(),
       description: z.string().max(160, {
@@ -13,7 +13,7 @@ const blogCollection = defineCollection({
       }),
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
-      heroImage: image().optional(),
+      heroImage: z.string().optional(),
       tags: z.array(z.string()).default([]),
       category: z.string(),
       draft: z.boolean().default(false),

@@ -1,38 +1,56 @@
 ---
 // Hero.astro
-// El brief pide abrir con lo más característico del sujeto: en vez de un
-// título+gradiente genérico, mostramos qué se está construyendo ahora
-// mismo (Frontend Diary como bitácora activa), con datos reales del
-// autor en vez de placeholder marketing.
+// Primera vista: panel oscuro con el mensaje a la izquierda y un espacio para
+// tu avatar o imagen a la derecha, más una fila de tres datos debajo.
+// Para poner tu foto: copia el archivo a /public/images/avatar.jpg y escribe
+// aquí abajo: const avatar = '/images/avatar.jpg';
+const avatar = '';
+
+const highlights = [
+  { i: 'As', title: 'Astro y Tailwind', text: 'Frontend con herramientas modernas' },
+  { i: 'Kt', title: 'Android con Kotlin', text: 'Aprendiendo desde cero con Retrofit' },
+  { i: 'SE', title: 'SEO técnico', text: 'Para que lo que escribo se encuentre' },
+];
 ---
 
-<section class="grid gap-10 py-16 md:grid-cols-[1.3fr_1fr] md:items-end">
-  <div>
-    <p class="text-sm text-text-secondary">Bitácora de desarrollo Frontend</p>
-    <h1 class="mt-3 text-4xl font-bold leading-tight md:text-5xl">
-      Aprendo construyendo,<br />y documento lo que queda.
-    </h1>
-    <p class="mt-5 max-w-prose text-text-secondary">
-      Soy Katia, estudiante de la UPChiapas. Aquí escribo sobre lo que aprendo
-      mientras construyo proyectos reales — desde Funlish, mi proyecto
-      integrador, hasta experimentos por mi cuenta con Android y Kotlin,
-      que he estado practicado ultimamente.
-    </p>
-    <div class="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm">
-      <a href="/blog" class="underline underline-offset-4 decoration-border hover:decoration-accent">
-        Leer el blog
-      </a>
-      <a href="/proyectos" class="underline underline-offset-4 decoration-border hover:decoration-accent">
-        Ver proyectos
-      </a>
+<section class="pt-8">
+  <div class="grid gap-3 rounded-[2rem] bg-butter p-3 md:grid-cols-[1.3fr_1fr]">
+    <div class="rounded-3xl bg-azure p-8 text-ink md:p-12">
+      <p class="text-sm text-ink/70">Bitácora de desarrollo Frontend</p>
+      <h1 class="mt-3 text-4xl font-semibold leading-tight text-ink md:text-5xl">
+        Aprendo construyendo, y documento lo que queda.
+      </h1>
+      <p class="mt-5 max-w-prose text-ink/90">
+        Soy Katia, estudiante de la UPChiapas. Aquí escribo sobre lo que aprendo mientras construyo
+        proyectos reales, desde Funlish hasta mis experimentos con Android y Kotlin.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3 text-sm font-medium">
+        <a href="/blog" class="rounded-full bg-cream px-6 py-2.5 text-ink no-underline hover:bg-blush">Leer el blog</a>
+        <a href="/proyectos" class="rounded-full border border-ink px-6 py-2.5 text-ink no-underline hover:bg-white/30">Ver proyectos</a>
+      </div>
+    </div>
+    <div class="p-check grid min-h-[16rem] place-items-center overflow-hidden rounded-3xl">
+      {
+        avatar ? (
+          <img src={avatar} alt="Katia" class="h-full w-full object-cover" />
+        ) : (
+          <span class="grid h-32 w-32 place-items-center rounded-full border-2 border-azure bg-cream font-heading text-6xl text-ink" aria-hidden="true">K</span>
+        )
+      }
     </div>
   </div>
 
-  <div class="border-l border-border pl-6 text-sm">
-    <p class="text-text-secondary">Ahora mismo</p>
-    <p class="mt-2 text-text-primary">
-      Construyendo Frontend Diary con Astro y Tailwind, y aprendiendo
-      Android desde cero con Kotlin y Retrofit.
-    </p>
-  </div>
+  <ul class="mt-3 grid gap-4 rounded-2xl bg-surface p-5 md:grid-cols-3">
+    {
+      highlights.map((h) => (
+        <li class="flex items-center gap-4">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-blush font-heading text-ink">{h.i}</span>
+          <div>
+            <p class="font-semibold text-ink">{h.title}</p>
+            <p class="text-sm text-text-secondary">{h.text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
 </section>
